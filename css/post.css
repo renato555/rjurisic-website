@@ -1,0 +1,281 @@
+/* Blog posts: one reading column, figures may run wider. */
+
+.post-head {
+  padding-top: clamp(1rem, 3vw, 2rem);
+  padding-bottom: clamp(2rem, 5vw, 3rem);
+}
+.post-head .meta {
+  font-family: var(--sans);
+  color: var(--ink-faint);
+  font-size: 0.95rem;
+  margin: 0 0 1.25rem;
+}
+.post-head h1 {
+  font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  margin: 0 0 1.25rem;
+  max-width: 48rem;
+}
+.post-head .dek {
+  max-width: var(--measure);
+  font-size: 1.2rem;
+  color: var(--ink-soft);
+  margin: 0;
+}
+
+.post-body {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 var(--gutter) 3rem;
+}
+/* Everything sits in the reading column unless it asks to be wide. */
+.post-body > * {
+  max-width: 38rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+.post-body > .wide { max-width: 58rem; }
+
+.post-body h2 {
+  font-size: 1.6rem;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.2;
+  margin-top: 3.25rem;
+  margin-bottom: 1rem;
+}
+.post-body ul { padding-left: 1.2rem; margin: 0 auto 1em; }
+.post-body li { margin-bottom: 0.4em; }
+.post-body li::marker { color: var(--leaf); }
+
+.post-body blockquote {
+  border-left: 3px solid var(--leaf);
+  padding-left: 1.25rem;
+  font-style: italic;
+  color: var(--ink-soft);
+}
+
+/* ── Figures ── */
+.post-body figure { margin-top: 2.25rem; margin-bottom: 2.25rem; }
+.post-body figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--rule);
+}
+.post-body figcaption {
+  font-family: var(--sans);
+  font-size: 0.92rem;
+  color: var(--ink-faint);
+  margin-top: 0.75rem;
+  max-width: 38rem;
+}
+.post-body figure .zoomable { cursor: zoom-in; }
+.post-body figure .zoomable:focus-visible { outline: 2px solid var(--leaf); outline-offset: 3px; }
+/* On touch screens, say that a small figure opens larger. */
+@media (hover: none) and (pointer: coarse) {
+  .post-body figure:has(.zoomable) { position: relative; }
+  .post-body figure:has(.zoomable)::after {
+    content: "Tap to zoom";
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.2rem 0.55rem;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ink) 75%, transparent);
+    color: var(--paper);
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    pointer-events: none;
+  }
+}
+
+/* ── Enlarged picture (js/post.js) ── */
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: clamp(0.5rem, 2vw, 1.5rem);
+  border: 0;
+  background: transparent;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.lightbox:not([open]) { display: none; }
+.lightbox::backdrop {
+  background: rgba(14, 16, 28, 0.85);
+  backdrop-filter: blur(3px);
+}
+.lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  border-radius: 8px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+/* A diagram, as wide as the screen allows without running past its bottom. */
+.lightbox-sheet {
+  width: min(100%, calc((100vh - 9rem) * var(--ratio, 2)));
+  background: var(--paper);
+  border-radius: 12px;
+  padding: clamp(0.75rem, 2vw, 1.5rem);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+.lightbox-sheet svg { display: block; width: 100%; height: auto; }
+.lightbox-sheet .legend { margin-top: 1rem; }
+/* Zoomed and moved by js/post.js; scale 1 is the fitted size. */
+.lightbox { cursor: zoom-out; }
+.lightbox-content { transform-origin: 0 0; }
+.lightbox.zoomed .lightbox-content { cursor: grab; }
+.lightbox.zoomed .lightbox-content:active { cursor: grabbing; }
+.lightbox-controls {
+  position: fixed;
+  top: 0.75rem;
+  right: 0.75rem;
+  display: flex;
+  gap: 0.5rem;
+}
+.lightbox-controls button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 0;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+.lightbox-controls button:hover { background: var(--paper-deep); }
+.lightbox-controls button:focus-visible { outline: 2px solid var(--leaf); outline-offset: 2px; }
+/* Fade only: a scaling dialog would throw off the zoom's measurements. */
+.lightbox[open] { animation: lightbox-in 0.18s ease-out; }
+@keyframes lightbox-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .lightbox[open] { animation: none; } }
+.lightbox-open { overflow: hidden; }
+
+.shot-placeholder {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 9;
+  border: 1.5px dashed var(--rule);
+  border-radius: 10px;
+  background: var(--paper-deep);
+  color: var(--ink-faint);
+  font-family: var(--sans);
+  text-align: center;
+  padding: 1rem;
+}
+
+/* ── A side card next to the title: the market report ── */
+.post-head:has(.post-report) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 19rem;
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+/* Vertical: a short strip of the cover on top, the text under it. */
+.post-report { grid-template-columns: 1fr; grid-template-rows: 9rem auto; border-radius: 14px; }
+/* The whole width of the sheet, centred, rising out of the bottom edge of the strip. */
+.post-report .report-cover {
+  position: relative;
+  padding: 0;
+  background-size: 12px 12px, auto;
+  border-bottom: 1px solid color-mix(in srgb, var(--leaf) 18%, var(--rule));
+}
+.post-report .report-cover svg {
+  position: absolute;
+  top: 1.25rem;
+  left: 50%;
+  width: calc(100% - 2.5rem);
+  transform: translateX(-50%);
+}
+.post-report:hover .report-cover svg { transform: translate(-50%, -3px); }
+.post-report .report-info { gap: 0.3rem; padding: 1rem 1.25rem 1.1rem; }
+.post-report .report-label { font-size: 0.7rem; }
+.post-report .report-title { font-size: 1.2rem; }
+.post-report .report-desc { font-size: 0.9rem; line-height: 1.5; }
+.post-report .report-open { padding-top: 0.5rem; font-size: 0.9rem; }
+@media (max-width: 860px) {
+  .post-head:has(.post-report) { grid-template-columns: minmax(0, 1fr); }
+  /* Under the title on phones: thumbnail beside the text, as in the blog list. */
+  .post-report { grid-template-columns: minmax(6.5rem, 34%) minmax(0, 1fr); grid-template-rows: auto; max-width: 34rem; }
+  .post-report .report-cover { border-bottom: 0; border-right: 1px solid color-mix(in srgb, var(--leaf) 18%, var(--rule)); }
+  .post-report .report-cover svg { top: 0.8rem; left: 0.8rem; width: 15rem; transform: none; }
+  .post-report:hover .report-cover svg { transform: translateY(-2px); }
+}
+@media (max-width: 480px) {
+  .post-report .report-desc { display: none; }
+}
+
+/* ── Architecture diagram ── */
+.diagram {
+  border: 1px solid var(--rule);
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--paper-deep) 50%, var(--paper));
+  padding: clamp(0.4rem, 1.5vw, 1rem);
+}
+.diagram svg { display: block; width: 100%; height: auto; }
+.diagram text, .lightbox-sheet text { font-family: var(--sans); }
+.d-input  { fill: var(--paper); stroke: var(--rule); stroke-width: 1.5; }
+.d-train  { fill: var(--leaf-soft); stroke: var(--leaf); stroke-width: 1.5; }
+.d-pre    { fill: color-mix(in srgb, var(--bloom) 22%, var(--paper)); stroke: var(--bloom); stroke-width: 1.5; }
+.d-frozen { fill: var(--paper-deep); stroke: var(--ink-faint); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.d-out    { fill: var(--paper); stroke: var(--rule); stroke-width: 1.5; }
+.d-title  { fill: var(--ink); font-size: 14px; font-weight: 600; }
+.d-sub    { fill: var(--ink-soft); font-size: 12px; }
+.d-row    { fill: var(--ink); font-size: 12.5px; }
+.d-num    { fill: var(--leaf); font-size: 12.5px; font-weight: 600; }
+.d-mono   { fill: var(--ink); font-size: 12px; font-family: ui-monospace, Menlo, monospace !important; }
+.d-eyebrow{ fill: var(--ink-faint); font-size: 10.5px; font-weight: 600; letter-spacing: 0.08em; }
+.d-sigma  { fill: var(--ink); font-size: 22px; font-weight: 600; }
+.d-edge   { fill: none; stroke: var(--ink-faint); stroke-width: 1.5; }
+.d-head   { fill: var(--ink-faint); }
+.d-pane   { fill: var(--paper-deep); }
+.d-hl     { fill: var(--leaf); font-weight: 600; }
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.25rem;
+  font-family: var(--sans);
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  margin-top: 0.75rem;
+}
+.legend span { display: inline-flex; align-items: center; gap: 0.45rem; }
+.sw { width: 0.85rem; height: 0.85rem; border-radius: 3px; border: 1.5px solid; }
+.sw.form { border-color: var(--rule); background: var(--paper); }
+.sw.train { border-color: var(--leaf); background: var(--leaf-soft); }
+.sw.pre { border-color: var(--bloom); background: color-mix(in srgb, var(--bloom) 22%, var(--paper)); }
+.sw.frozen { border-color: var(--ink-faint); border-style: dashed; background: var(--paper-deep); }
+
+/* ── Draft notes: delete before publishing ── */
+.todo {
+  background: color-mix(in srgb, #E8B931 30%, transparent);
+  color: inherit;
+  padding: 0.05em 0.3em;
+  border-radius: 3px;
+  font-family: var(--sans);
+  font-size: 0.9em;
+}
+.todo::before { content: "TODO · "; font-weight: 600; }
+
+.post-end {
+  border-top: 1px solid var(--rule);
+  padding-top: 2rem;
+  margin-top: 3.5rem;
+  color: var(--ink-soft);
+}

@@ -28,14 +28,28 @@
     margin: 0;
     padding: 0;
   }
-  .post a {
+  /* Three columns: date, title and summary, and an optional side card spanning the row. */
+  .post {
     display: grid;
-    grid-template-columns: 16rem minmax(0, 1fr);
-    gap: 0.25rem 3rem;
-    padding: 2rem 0;
-    border-bottom: 1px solid var(--rule);
+    grid-template-columns: 9rem minmax(0, 1fr) 18rem;
+    gap: 1rem 2.5rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
+    margin: 0 calc(-1 * clamp(1.25rem, 3vw, 1.75rem)) 1.25rem;
+    border: 1px solid var(--rule);
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--paper-deep) 35%, var(--paper));
+    transition: border-color 0.2s;
+  }
+  .post:has(.post-link:hover) { border-color: color-mix(in srgb, var(--leaf) 55%, var(--rule)); }
+  /* The link holds the first two columns and lines its children up with the row. */
+  .post-link {
+    grid-column: 1 / 3;
+    display: grid;
+    grid-template-columns: subgrid;
+    align-items: start;
     text-decoration: none;
   }
+  .post .report-card { align-self: stretch; }
   .post time {
     font-family: var(--sans);
     color: var(--ink-faint);
@@ -49,26 +63,16 @@
     margin: 0 0 0.4rem;
   }
   .post p { margin: 0; color: var(--ink-soft); max-width: var(--measure); }
-  .post a:hover h2 { color: var(--leaf); }
+  .post-link:hover h2 { color: var(--leaf); }
+  /* Narrower: the date moves above the title. */
+  @media (max-width: 1000px) {
+    .post { grid-template-columns: minmax(0, 1fr) 17rem; }
+    .post-link { grid-column: 1; grid-template-columns: 1fr; gap: 0.35rem; }
+  }
   @media (max-width: 760px) {
-    .post a { grid-template-columns: 1fr; }
-  }
-
-  .empty {
-    display: grid;
-    grid-template-columns: 16rem minmax(0, 1fr);
-    gap: 1rem 3rem;
-  }
-  .empty h2 {
-    font-size: 1.6rem;
-    font-weight: 500;
-    letter-spacing: -0.015em;
-    line-height: 1.2;
-    margin: 0;
-  }
-  .empty p { max-width: var(--measure); color: var(--ink-soft); }
-  @media (max-width: 760px) {
-    .empty { grid-template-columns: 1fr; }
+    .post { grid-template-columns: 1fr; margin-left: 0; margin-right: 0; }
+    /* Full width under the summary, with a wider thumbnail, rather than a stub on the left. */
+    .post .report-card { grid-template-columns: minmax(6.5rem, 38%) minmax(0, 1fr); }
   }
 </style>
 </head>
@@ -95,30 +99,56 @@
   </div>
 
   <section class="section wrap">
-    <!--
-      When the first post is ready: delete the .empty block below and add
-      posts to this list, newest first.
 
     <ol class="posts">
       <li class="post">
-        <a href="blog/post-slug.html">
-          <time datetime="2026-11-01">1 November 2026</time>
+        <a class="post-link" href="blog/buying-a-flat.html">
+          <time datetime="2026-12-07">7 December 2026</time>
           <div>
-            <h2>Post title</h2>
-            <p>One or two sentences on what the post is about.</p>
+            <h2>Optimising the biggest purchase of my life</h2>
+            <p>How looking for a flat in Zagreb turned into a map of the whole market, a monthly market report, and a small model that knows what I like.</p>
           </div>
         </a>
+        <div class="report-card compact">
+          <div class="report-cover">
+            <svg viewBox="0 0 352 236" aria-hidden="true" focusable="false">
+              <rect class="rc-sheet" x="0.5" y="0.5" width="351" height="280" rx="10"/>
+              <rect class="rc-bloom" x="18" y="16" width="11" height="11" rx="3"/>
+              <rect class="rc-ink" x="35" y="18.5" width="34" height="6" rx="3"/>
+              <rect class="rc-faint" x="282" y="19" width="52" height="5" rx="2.5"/>
+              <line class="rc-rule" x1="1" y1="40" x2="351" y2="40"/>
+              <rect class="rc-ink" x="18" y="56" width="148" height="14" rx="4"/>
+              <rect class="rc-faint" x="18" y="78" width="104" height="5" rx="2.5"/>
+              <rect class="rc-tile" x="18" y="96" width="74" height="46" rx="6"/><rect class="rc-faint" x="26" y="105" width="34" height="4" rx="2"/><rect class="rc-ink" x="26" y="117" width="30" height="10" rx="2.5"/><polyline class="rc-spark" points="64,126 72,122 79,119 88,114"/><rect class="rc-tile" x="98" y="96" width="74" height="46" rx="6"/><rect class="rc-faint" x="106" y="105" width="34" height="4" rx="2"/><rect class="rc-ink" x="106" y="117" width="30" height="10" rx="2.5"/><polyline class="rc-spark" points="144,125 152,121 160,120 168,115"/><rect class="rc-tile" x="178" y="96" width="74" height="46" rx="6"/><rect class="rc-faint" x="186" y="105" width="34" height="4" rx="2"/><rect class="rc-ink" x="186" y="117" width="30" height="10" rx="2.5"/><polyline class="rc-spark" points="224,116 232,124 240,118 248,121"/><rect class="rc-tile" x="258" y="96" width="74" height="46" rx="6"/><rect class="rc-faint" x="266" y="105" width="34" height="4" rx="2"/><rect class="rc-ink" x="266" y="117" width="30" height="10" rx="2.5"/><polyline class="rc-spark" points="304,114 312,118 320,119 328,126"/>
+              <rect class="rc-tile" x="18" y="152" width="212" height="120" rx="6"/>
+              <rect class="rc-ink" x="28" y="162" width="58" height="6" rx="3"/>
+              <line class="rc-rule" x1="30" y1="186" x2="218" y2="186"/>
+              <line class="rc-rule" x1="30" y1="204" x2="218" y2="204"/>
+              <line class="rc-rule" x1="30" y1="222" x2="218" y2="222"/>
+              <path class="rc-band" d="M42 192 C 90 188, 150 187, 206 184 L 206 223 C 150 224, 90 226, 42 226 Z"/>
+              <polyline class="rc-line" points="42,210 96,207 150,206 206,201"/>
+              <circle class="rc-dot" cx="42" cy="210" r="3.2"/><circle class="rc-dot" cx="96" cy="207" r="3.2"/>
+              <circle class="rc-dot" cx="150" cy="206" r="3.2"/><circle class="rc-dot" cx="206" cy="201" r="3.2"/>
+              <rect class="rc-tile" x="238" y="152" width="96" height="120" rx="6"/>
+              <rect class="rc-ink" x="247" y="162" width="52" height="6" rx="3"/>
+              <rect class="rc-pill" x="304" y="160" width="22" height="9" rx="4.5"/>
+              <rect class="rc-faint" x="247" y="180" width="40" height="4" rx="2"/>
+              <rect class="rc-ink" x="247" y="189" width="22" height="9" rx="2.5"/>
+              <polyline class="rc-spark" points="306,186 314,190 324,196"/>
+              <line class="rc-rule" x1="247" y1="207" x2="326" y2="207"/>
+              <rect class="rc-faint" x="247" y="215" width="34" height="4" rx="2"/>
+              <rect class="rc-ink" x="247" y="224" width="26" height="9" rx="2.5"/>
+              <polyline class="rc-spark" points="306,220 316,225 324,230"/>
+            </svg>
+          </div>
+          <div class="report-info">
+            <span class="report-label">Updated monthly</span>
+            <p class="report-title">The flat market in Zagreb</p>
+            <a class="report-open" href="market/">Open the report <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
       </li>
     </ol>
-    -->
-
-    <div class="empty">
-      <h2>No posts yet</h2>
-      <div>
-        <p>The first ones are being written. Until then, <a href="career.html">my career page</a> covers what I've been working on.</p>
-        <p>If you'd like to hear when something goes up, <a href="mailto:renato@rjurisic.com">email me</a>.</p>
-      </div>
-    </div>
   </section>
 </main>
 

@@ -138,7 +138,7 @@ strong { font-weight: 600; }
 
 /* ── Page intro (inner pages) ── */
 .page-intro {
-  padding-top: clamp(2.5rem, 8vw, 5.5rem);
+  padding-top: clamp(1rem, 3vw, 2rem);
   padding-bottom: clamp(2rem, 5vw, 3.5rem);
   border-bottom: 1px solid var(--rule);
 }
@@ -279,3 +279,106 @@ strong { font-weight: 600; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ── Report card: a drawn cover of a report, clickable as a whole ── */
+.report-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(15rem, 1fr);
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--paper);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.report-card:hover,
+.report-card:focus-within {
+  border-color: color-mix(in srgb, var(--leaf) 55%, var(--rule));
+  box-shadow: 0 18px 40px -28px rgb(0 0 0 / 0.45);
+}
+.report-cover {
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1.25rem, 3.5vw, 2.25rem) clamp(1.25rem, 3.5vw, 2.25rem) 0;
+  background:
+    radial-gradient(circle at 1px 1px, color-mix(in srgb, var(--leaf) 22%, transparent) 1px, transparent 0) 0 0 / 14px 14px,
+    var(--leaf-soft);
+  overflow: hidden;
+}
+.report-cover svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.12));
+  transform: translateY(6px);
+  transition: transform 0.3s ease;
+}
+.report-card:hover .report-cover svg { transform: translateY(-2px); }
+.rc-sheet { fill: var(--paper); stroke: color-mix(in srgb, var(--leaf) 25%, var(--rule)); }
+.rc-tile  { fill: color-mix(in srgb, var(--paper-deep) 45%, var(--paper)); stroke: var(--rule); }
+.rc-ink   { fill: var(--ink); }
+.rc-faint { fill: var(--ink-faint); opacity: 0.55; }
+.rc-rule  { stroke: var(--rule); }
+.rc-band  { fill: color-mix(in srgb, var(--leaf) 16%, transparent); }
+.rc-line  { fill: none; stroke: var(--leaf); stroke-width: 2.25; stroke-linecap: round; stroke-linejoin: round; }
+.rc-spark { fill: none; stroke: var(--leaf); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.rc-dot   { fill: var(--paper); stroke: var(--leaf); stroke-width: 2; }
+.rc-pill  { fill: var(--leaf-soft); }
+.rc-bloom { fill: var(--bloom); }
+
+.report-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: clamp(1.5rem, 3.5vw, 2.25rem);
+}
+.report-label {
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--leaf);
+}
+.report-title {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.6vw, 1.75rem);
+  font-weight: 500;
+  letter-spacing: -0.015em;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0;
+}
+.report-desc {
+  font-family: var(--sans);
+  color: var(--ink-soft);
+  line-height: 1.5;
+  margin: 0;
+}
+.report-open {
+  margin-top: auto;
+  padding-top: 1rem;
+  font-family: var(--sans);
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: none;
+}
+/* The link covers the whole card. */
+.report-open::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.report-card:hover .report-open { color: var(--leaf); }
+.report-open span { display: inline-block; transition: transform 0.2s; }
+.report-card:hover .report-open span { transform: translateX(4px); }
+@media (max-width: 680px) {
+  .report-card { grid-template-columns: 1fr; }
+}
+
+/* Compact: a small thumbnail-and-title card that sits beside a list entry. */
+.report-card.compact { grid-template-columns: 6.5rem minmax(0, 1fr); border-radius: 12px; }
+.report-card.compact .report-cover { position: relative; padding: 0; background-size: 10px 10px, auto; }
+/* Positioned, so the card is only as tall as its text and the sheet peeks in. */
+.report-card.compact .report-cover svg { position: absolute; top: 0.7rem; left: 0.7rem; width: 13rem; transform: none; }
+.report-card.compact:hover .report-cover svg { transform: translateY(-2px); }
+.report-card.compact .report-info { gap: 0.15rem; padding: 0.7rem 0.9rem 0.75rem; }
+.report-card.compact .report-label { font-size: 0.66rem; }
+.report-card.compact .report-title { font-size: 1.02rem; }
+.report-card.compact .report-open { padding-top: 0.35rem; font-size: 0.85rem; }
