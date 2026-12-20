@@ -30,7 +30,7 @@ ROOT = Path(__file__).resolve().parent.parent
 MODEL = "sentence-transformers/all-mpnet-base-v2"
 NEIGHBOURS = 3          # links per book
 RESOLUTION = 1.4        # higher → more, smaller topics
-SEED = 9
+SEED = 11
 ASPECT = 4 / 3        # width / height of the map
 
 # Drawing, in the map's own units (the SVG viewBox is W by H)

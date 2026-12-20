@@ -1,4 +1,6 @@
 [
+  {"title": "AI Engineering", "author": "Chip Huyen",
+   "about": "A software engineering book on building production AI applications on foundation models: prompt engineering, retrieval-augmented generation, agents, evaluation, fine-tuning, dataset engineering and inference optimization."},
   {"title": "Built to Last", "author": "Jim Collins & Jerry I. Porras",
    "about": "A business study of companies that lasted for generations, and the core values, culture and long-term management habits behind their success."},
   {"title": "Hands-On Large Language Models", "author": "Jay Alammar & Maarten Grootendorst",
