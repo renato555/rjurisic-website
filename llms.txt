@@ -1,0 +1,21 @@
+# Renato Jurišić
+
+> Personal website of Renato Jurišić, a senior software engineer at Infobip in Zagreb, Croatia, working on fraud prevention, high-performance systems and AI. Holds a BSc and an MSc in computer science (the MSc summa cum laude) from the University of Zagreb, Faculty of Electrical Engineering and Computing (FER).
+
+The site is plain HTML. Every page below is readable without JavaScript, except the interactive charts of the market report, which also carries a text summary of its latest figures.
+
+## Pages
+
+- [Home](https://rjurisic.com/): a short introduction, about me, and what I do outside work
+- [Career](https://rjurisic.com/career.html): work at Infobip (LLM systems, fraud prevention, high-performance systems), teaching at FER, an MSc thesis on diffusion models, a hackathon win and a co-authored paper, back to high school
+- [Books](https://rjurisic.com/books.html): the books I've read in my free time, drawn as a map of how they connect
+
+## Writing
+
+- [Optimising the biggest purchase of my life](https://rjurisic.com/blog/buying-a-flat.html) (7 December 2026): how looking for a flat in Zagreb turned into MEHO, a map of every flat for sale in the city, a monthly market report, and a small model that learns what I like
+- [The flat market in Zagreb](https://rjurisic.com/market/): a monthly report on flats for sale in Zagreb: prices per m², stock, new listings, price cuts, and figures by district and number of rooms
+
+## Contact
+
+- Email: renato@rjurisic.com
+- LinkedIn: https://linkedin.com/in/renato-jurisic5
