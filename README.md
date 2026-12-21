@@ -8,7 +8,7 @@ I'm a senior software engineer at Infobip in Zagreb, working on fraud prevention
 
 - **Home**: a short introduction. The picture next to it is a strange attractor, drawn live from millions of points. "Draw another" cycles through Clifford, Lorenz, de Jong, Rössler, Aizawa and Hénon attractors.
 - **Career**: what I've built at Infobip, teaching at FER, and my studies, back to high school.
-- **Blog**: writing about the problems I work on. The first posts are on the way.
+- **Blog**: writing about the problems I work on, starting with how a flat search became a monthly report on the Zagreb flat market.
 - **Books**: the books I've read in my free time.
 
 The site is plain HTML, CSS and JavaScript, with no framework, and has a light and a dark theme.
