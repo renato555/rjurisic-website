@@ -104,6 +104,11 @@
     aspect-ratio: 1 / 1;
     background: var(--paper);
   }
+  .figure canvas.turns {
+    cursor: grab;
+    touch-action: pan-y;   /* swiping up or down still scrolls the page */
+  }
+  .figure canvas.turns:active { cursor: grabbing; }
   /* The caption wraps in its own column, so "Draw another" never moves */
   .figure figcaption {
     display: grid;
@@ -266,9 +271,9 @@
     </div>
 
     <figure class="figure">
-      <canvas id="attractor" role="img" aria-label="A Clifford attractor, drawn from millions of points in green and blueberry tones."></canvas>
+      <canvas id="attractor" role="img" tabindex="0" aria-label="A Thomas attractor, drawn from millions of points in green and blueberry tones. Drag it or use the arrow keys to turn it."></canvas>
       <figcaption>
-        <span><em id="attractor-name">Clifford attractor,</em> <span id="attractor-params"></span></span>
+        <span><em id="attractor-name">Thomas attractor,</em> <span id="attractor-params"></span><span id="attractor-hint" hidden>. Drag to turn it.</span></span>
         <button class="redraw" id="attractor-redraw" type="button">Draw another</button>
       </figcaption>
     </figure>
