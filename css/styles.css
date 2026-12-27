@@ -325,6 +325,14 @@ strong { font-weight: 600; }
 .rc-dot   { fill: var(--paper); stroke: var(--leaf); stroke-width: 2; }
 .rc-pill  { fill: var(--leaf-soft); }
 .rc-bloom { fill: var(--bloom); }
+/* The recipe on CEPI's card. Food keeps its own colours in both themes. */
+.rc-handle { stroke: var(--ink); stroke-width: 13; stroke-linecap: round; }
+.rc-sauce { fill: #c8553d; }
+.rc-egg   { fill: #fbf7ee; }
+.rc-yolk  { fill: #f0b03f; }
+.rc-leaf  { fill: #4f8f5b; }
+.rc-check { fill: var(--leaf); }
+.rc-tick  { fill: none; stroke: var(--paper); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 
 .report-info {
   display: flex;

@@ -12,6 +12,7 @@ The site is plain HTML. Every page below is readable without JavaScript, except 
 
 ## Writing
 
+- [The hardest part of cooking is deciding what to cook](https://rjurisic.com/blog/deciding-what-to-cook.html) (27 December 2026): how CEPI, an open-source MCP server that remembers recipes, preferences and usual groceries, lets an AI assistant plan meals and fill a supermarket basket
 - [Optimising the biggest purchase of my life](https://rjurisic.com/blog/buying-a-flat.html) (7 December 2026): how looking for a flat in Zagreb turned into MEHO, a map of every flat for sale in the city, a monthly market report, and a small model that learns what I like
 - [The flat market in Zagreb](https://rjurisic.com/market/): a monthly report on flats for sale in Zagreb: prices per m², stock, new listings, price cuts, and figures by district and number of rooms
 

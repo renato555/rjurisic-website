@@ -5,7 +5,7 @@
   const MAX_SCALE = 5;
 
   document.addEventListener("DOMContentLoaded", () => {
-    const targets = document.querySelectorAll(".post-body figure img, .post-body figure .diagram");
+    const targets = document.querySelectorAll(".post-body figure > img, .post-body figure .diagram, .post-body figure .chat");
     if (!targets.length) return;
 
     const box = document.createElement("dialog");
@@ -36,9 +36,24 @@
     function measure() {
       scale = 1; tx = 0; ty = 0;
       content.style.transform = "";
+      const page = content.querySelector(".lightbox-page");
+      if (page) fitPage(page);
       const r = content.getBoundingClientRect();
       base = { left: r.left, top: r.top, width: r.width, height: r.height };
       apply();
+    }
+
+    // A conversation is text laid out as in the post, so it is scaled as a whole
+    // until it fills the screen's width or height.
+    function fitPage(page) {
+      const pad = getComputedStyle(box);
+      const room = (total, a, b) => total - parseFloat(pad[a]) - parseFloat(pad[b]);
+      page.style.zoom = 1;
+      page.style.width = opener.offsetWidth + "px";
+      page.style.zoom = Math.min(
+        room(window.innerWidth, "paddingLeft", "paddingRight") / page.offsetWidth,
+        room(window.innerHeight, "paddingTop", "paddingBottom") / page.offsetHeight
+      );
     }
 
     // Keep the content on screen: when it is wider (or taller) than the screen
@@ -173,6 +188,18 @@
         big.draggable = false;
         return big;
       }
+      const legend = el.parentElement.querySelector(".legend");
+      if (el.classList.contains("chat")) {
+        const page = document.createElement("div");
+        page.className = "lightbox-page";
+        page.append(el.cloneNode(true));
+        page.firstChild.classList.remove("zoomable");
+        for (const name of ["role", "tabindex", "aria-label"]) page.firstChild.removeAttribute(name);
+        if (legend) page.append(legend.cloneNode(true));
+        const holder = document.createElement("div");
+        holder.append(page);
+        return holder;
+      }
       // A diagram is copied with its legend onto a sheet sized to its shape.
       const sheet = document.createElement("div");
       sheet.className = "lightbox-sheet";
@@ -180,7 +207,6 @@
       const vb = svg.viewBox.baseVal;
       if (vb && vb.height) sheet.style.setProperty("--ratio", vb.width / vb.height);
       sheet.append(svg.cloneNode(true));
-      const legend = el.parentElement.querySelector(".legend");
       if (legend) sheet.append(legend.cloneNode(true));
       return sheet;
     }
@@ -198,12 +224,18 @@
     }
 
     targets.forEach((el) => {
-      const label = el.tagName === "IMG" ? el.alt : el.querySelector("svg")?.getAttribute("aria-label") || "diagram";
+      const chat = el.classList.contains("chat");
+      const label = chat ? "conversation" : el.tagName === "IMG" ? el.alt : el.querySelector("svg")?.getAttribute("aria-label") || "diagram";
       el.classList.add("zoomable");
       el.tabIndex = 0;
-      el.setAttribute("role", "button");
+      // A button's content isn't read out, and a conversation's should be.
+      el.setAttribute("role", chat ? "group" : "button");
       el.setAttribute("aria-label", "Enlarge: " + label);
-      el.addEventListener("click", () => open(el));
+      el.addEventListener("click", () => {
+        // Selecting text in a conversation isn't a click on it.
+        if (chat && !window.getSelection().isCollapsed) return;
+        open(el);
+      });
       el.addEventListener("keydown", (e) => {
         if (e.key === "Enter" || e.key === " ") {
           e.preventDefault();
