@@ -274,6 +274,9 @@ strong { font-weight: 600; }
   .site-header { row-gap: 1rem; }
   .site-nav { order: 1; flex-basis: 100%; margin-left: 0; }
   .theme-toggle { margin-left: auto; }
+  /* No visible name on the home page, so the nav and toggle share one line */
+  .home .site-name { display: none; }
+  .home .site-nav { order: 0; flex-basis: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {

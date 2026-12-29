@@ -140,7 +140,8 @@
   .redraw:hover { color: var(--ink); }
 
   @media (max-width: 860px) {
-    .hero { grid-template-columns: 1fr; }
+    /* Stacked, the next section's own padding is enough space below the figure */
+    .hero { grid-template-columns: 1fr; padding-bottom: 0; }
     .figure { max-width: 30rem; }
   }
 
