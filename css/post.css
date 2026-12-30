@@ -220,7 +220,7 @@
 .post-report .report-open { padding-top: 0.5rem; font-size: 0.9rem; }
 @media (max-width: 860px) {
   .post-head:has(.post-report) { grid-template-columns: minmax(0, 1fr); }
-  /* Under the title on phones: thumbnail beside the text, as in the blog list. */
+  /* Under the title on phones: thumbnail beside the text. */
   .post-report { grid-template-columns: minmax(6.5rem, 34%) minmax(0, 1fr); grid-template-rows: auto; max-width: 34rem; }
   .post-report .report-cover { border-bottom: 0; border-right: 1px solid color-mix(in srgb, var(--leaf) 18%, var(--rule)); }
   .post-report .report-cover svg { top: 0.8rem; left: 0.8rem; width: 15rem; transform: none; }

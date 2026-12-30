@@ -382,14 +382,3 @@ strong { font-weight: 600; }
 @media (max-width: 680px) {
   .report-card { grid-template-columns: 1fr; }
 }
-
-/* Compact: a small thumbnail-and-title card that sits beside a list entry. */
-.report-card.compact { grid-template-columns: 6.5rem minmax(0, 1fr); border-radius: 12px; }
-.report-card.compact .report-cover { position: relative; padding: 0; background-size: 10px 10px, auto; }
-/* Positioned, so the card is only as tall as its text and the sheet peeks in. */
-.report-card.compact .report-cover svg { position: absolute; top: 0.7rem; left: 0.7rem; width: 13rem; transform: none; }
-.report-card.compact:hover .report-cover svg { transform: translateY(-2px); }
-.report-card.compact .report-info { gap: 0.15rem; padding: 0.7rem 0.9rem 0.75rem; }
-.report-card.compact .report-label { font-size: 0.66rem; }
-.report-card.compact .report-title { font-size: 1.02rem; }
-.report-card.compact .report-open { padding-top: 0.35rem; font-size: 0.85rem; }
